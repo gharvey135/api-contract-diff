@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-contract-diff"
+version = "0.1.0"
+description = "Diff two OpenAPI 3.x specs and classify every change as BREAKING, WARNING, or INFO."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Georgia Harvey" }]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+api-contract-diff = "api_contract_diff.cli:main"
+
+[tool.setuptools]
+packages = ["api_contract_diff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
