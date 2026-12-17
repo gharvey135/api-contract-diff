@@ -248,18 +248,3 @@ things on each side.
 - **PyYAML is the only dependency.** No jsonschema, no openapi-spec-validator. Loading, pointer
   resolution, and diffing are about 900 lines of standard-library Python plus one YAML parser, which keeps the CI install
   under 5 seconds and the audit surface small.
-
-## Limitations
-
-- No remote or file `$ref`. Bundle the document into one file first (for example with
-  `redocly bundle`). Remote refs raise a clear `LoaderError` rather than being skipped.
-- OpenAPI 3.0 and 3.1 only. Swagger 2.0 documents are rejected with exit code 2.
-- `oneOf`, `anyOf`, and `allOf` are compared pairwise by index when both sides have the same number
-  of branches, and skipped otherwise. There is no semantic subset check.
-- No diff of `securitySchemes`, `servers`, response `headers`, `links`, `callbacks`, or `webhooks`.
-- `nullable`, `additionalProperties`, `minimum`, `maxLength`, and `pattern` are not compared. A
-  tightened constraint is a real breaking change that this tool does not yet see.
-- Type comparison is string equality after normalisation. `integer` -> `number` is reported as
-  breaking even though it widens; a nuance table would be a reasonable next step.
-- Parameters declared with `content` instead of `schema` are compared only by presence and required
-  flag.
