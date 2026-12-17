@@ -7,7 +7,7 @@ Why: as a TAM for 150+ enterprise API accounts, unannounced breaking changes wer
 of customer escalations. Every one of them was visible in the spec diff before it shipped. This is the
 check that should have existed on the provider side.
 
-Run it: `pip install -e . && api-contract-diff old.yaml new.yaml`
+Run it: `python3 -m venv .venv && . .venv/bin/activate && pip install -e . && api-contract-diff examples/customers-v1.yaml examples/customers-v2.yaml`
 
 What it proves: 17 breaking rules, 7 warning rules, 13 info rules, 50 tests, one dependency (PyYAML).
 Label: reference implementation, built for this portfolio, not extracted from an employer's codebase.
@@ -107,12 +107,13 @@ CI regenerates it and fails if the output drifts.
 ```bash
 git clone https://github.com/gharvey135/api-contract-diff
 cd api-contract-diff
+python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q
 
 api-contract-diff examples/customers-v1.yaml examples/customers-v2.yaml
-api-contract-diff old.json new.yaml --format json
-api-contract-diff old.yaml new.yaml --format markdown --fail-on warning
+api-contract-diff examples/customers-v1.yaml examples/customers-v2.yaml --format json
+api-contract-diff examples/customers-v1.yaml examples/customers-v2.yaml --format markdown --fail-on warning
 ```
 
 | Flag | Values | Default |
@@ -158,7 +159,7 @@ threshold per branch. The point is that a breaking change requires a decision, n
 ## Rule table
 
 Severity is decided in one place, [`api_contract_diff/rules.py`](api_contract_diff/rules.py). The
-differ emits rule ids; it never picks a severity itself. This table is generated from that file.
+differ emits rule ids; it never picks a severity itself. This table is maintained by hand to match that file.
 
 | Rule | Severity | Why it breaks clients |
 | --- | --- | --- |
